@@ -32,6 +32,15 @@
     }
 
     /* ==================== PALETAS ==================== */
+    body.palette-atemporal {
+      --ultravioleta-cosmico: #083335;
+      --bugambilia-neon: #FE7A00;
+      --rosa-electrico: #FF9800;
+      --naranja-volcanico: #FE6200;
+      --verde-acido: #5CADA0;
+      --turquesa-cenote: #2A8A8A;
+      --dorado-luznegra: #FFC700;
+    }
     body.palette-amoriv {
       --ultravioleta-cosmico: #0A00CC;
       --bugambilia-neon: #FF1E1E;
@@ -263,7 +272,7 @@
     .palette-button:hover { transform:scale(1.1); background:var(--rosa-electrico); color:var(--turquesa-cenote); }
 
     /* Modals */
-    .music-player-modal, .guestbook, .events-modal, .historia-modal, .novedades-modal {
+    .music-player-modal, .guestbook, .events-modal, .historia-modal, .novedades-modal, .contrataciones-modal {
       position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);
       width:460px; max-width:92vw; max-height:92vh; overflow-y:auto; background:rgba(11,0,20,0.98);
       border:3px solid var(--bugambilia-neon); border-radius:28px;
@@ -271,11 +280,11 @@
       z-index:10000; opacity:0; visibility:hidden;
       transition:all .6s cubic-bezier(0.175,0.885,0.32,1.275);
     }
-    .music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active {
+    .music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active, .contrataciones-modal.active {
       opacity:1; visibility:visible; transform:translate(-50%, -50%);
     }
 
-    .music-title, .events-title, .historia-title, .novedades-title {
+    .music-title, .events-title, .historia-title, .novedades-title, .contrataciones-title {
       text-align:center; font-family:'Cinzel',serif; font-size: clamp(1.6rem, 5vw, 1.9rem); margin-bottom:2.2rem;
       color:var(--dorado-luznegra); cursor:pointer; transition:all .3s;
     }
@@ -318,7 +327,7 @@
     }
     .spotify-btn:hover { transform:scale(1.05); background:#1DB954; }
 
-    .guestbook h2, .events-title, .historia-title, .novedades-title {
+    .guestbook h2, .events-title, .historia-title, .novedades-title, .contrataciones-title {
       text-align:center; font-family:'Cinzel',serif; font-size: clamp(1.9rem, 6vw, 2.4rem); margin-bottom:2.2rem;
       background:linear-gradient(90deg, var(--dorado-luznegra), var(--bugambilia-neon));
       -webkit-background-clip:text; -webkit-text-fill-color:transparent;
@@ -357,7 +366,7 @@
     @media (max-width: 768px) {
       .vertical-menu { right:6vw; bottom:8vh; gap:1.8rem; }
       .vertical-menu li { font-size:1.2rem; }
-      .music-player-modal, .guestbook, .events-modal, .historia-modal, .novedades-modal { width:92vw; padding:2.5rem 1.8rem; }
+      .music-player-modal, .guestbook, .events-modal, .historia-modal, .novedades-modal, .contrataciones-modal { width:92vw; padding:2.5rem 1.8rem; }
       .social-icons { gap:1.2rem; top:2.5vh; }
       .palette-button { width:48px; height:48px; font-size:1.45rem; top:2.5vh; right:3vw; }
     }
@@ -367,7 +376,7 @@
     }
   </style>
 </head>
-<body class="palette-cementerio">
+<body class="palette-atemporal">
   <div class="cursor" id="cursor"></div>
  
   <!-- Luciérnagas -->
@@ -394,6 +403,7 @@
       <li id="historia-link">historia</li>
       <li id="music-link">música</li>
       <li id="events-link">eventos</li>
+      <li id="contrataciones-link">contrataciones</li>
       <li id="guestbook-link">guestbook</li>
     </ul>
     <div class="est">EST. 2006</div>
@@ -442,26 +452,16 @@
   <div class="novedades-modal" id="novedades-modal">
     <button class="close-btn" id="close-novedades">×</button>
     <h2 class="novedades-title">Novedades</h2>
-
-     <!-- 06/11/26 -->
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      06/11/26
-    </p>
-
-    <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
-     
-    Seguimos añadiendo canciones al repertorio, hoy toca ensayo de HANZEL ATEMPORAL. Contacto por DM a @hanzelconzeta y/o @zlooshee para contratraciones ;) 
-    </p>
-
+    
     <!-- 03/11/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       03/11/26
     </p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.2rem; opacity:0.95;">
-      Gracias a todos los que fueron el domingo, la pasé increíble. ¡Espero que los asistentes igual! Nos vemos pronto. 
+      GRACIAS A TODOS LOS ASISTENTES EL DOMINGO Y SOBRE TODO POR EL AMBIENTE QUE SE LOGRÓ! ME LA PASÉ INCREÍBLE, ESPERO QUE LOS ASISTENTES IGUAL. NOS QUEDAMOS A DOS BOLETOS PARA EL SOLD OUT, LO QUE TAMBIÉN ME TIENE MUY CONTENTO POR EL APOYO. ¡NOS VEMOS PRONTO!
     </p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
-     Hoy continuamos los ensayos de HANZEL ATEMPORAL. Agregamos más canciones al repertorio. Agenda abierta para fiestas, posadas, bautizos, revelaciones de sexo,bodas, divorcios, funerales, etc... Contacto por DM a @hanzelconzeta y/o @zlooshee 
+      HOY CONTINUAMOS LOS ENSAYOS, LA AGENDA ESTÁ ABIERTA PARA FIESTAS, POSADAS, BAUTIZOS, REVELACIÓN DE SEXO, BODAS, DIVORCIOS, FUNERALES, ETC.., ¡LLAME YA!
     </p>
 
     <!-- 31/10/26 -->
@@ -591,6 +591,17 @@
     </p>
   </div>
 
+  <!-- CONTRATACIONES MODAL -->
+  <div class="contrataciones-modal" id="contrataciones-modal">
+    <button class="close-btn" id="close-contrataciones">×</button>
+    <h2 class="contrataciones-title">Contrataciones</h2>
+    <div class="album-buttons">
+      <div class="album-option">HANZEL ACÚSTICO</div>
+      <div class="album-option">HANZEL ATEMPORAL</div>
+      <div class="album-option">HANZEL BANDA</div>
+    </div>
+  </div>
+
   <!-- HISTORIA MODAL -->
   <div class="historia-modal" id="historia-modal">
     <button class="close-btn" id="close-historia">×</button>
@@ -635,7 +646,7 @@
     const logo = document.querySelector('.hanzel-logo');
     logo.innerHTML = logo.textContent.split('').map(c => `<span>${c}</span>`).join('');
 
-    let currentPalette = 'cementerio';
+    let currentPalette = 'atemporal';
 
     // Luciérnagas
     function createFireflies() {
@@ -684,11 +695,8 @@
       document.getElementById('spores').innerHTML = '';
     }
 
-    // Inicializar según la paleta de arranque
-    createFireflies();
-
     document.getElementById('palette-toggle').addEventListener('click', () => {
-      const palettes = ['cementerio','amoriv','esporas','petite','kantoamere','16rosas','zlooshee'];
+      const palettes = ['atemporal','cementerio','amoriv','esporas','petite','kantoamere','16rosas','zlooshee'];
       document.body.classList.remove(...palettes.map(p => `palette-${p}`));
       currentPalette = palettes[(palettes.indexOf(currentPalette) + 1) % palettes.length];
       document.body.classList.add(`palette-${currentPalette}`);
@@ -770,6 +778,14 @@
       document.getElementById('events-modal').classList.remove('active');
     });
 
+    // Contrataciones
+    document.getElementById('contrataciones-link').addEventListener('click', () => {
+      document.getElementById('contrataciones-modal').classList.add('active');
+    });
+    document.getElementById('close-contrataciones').addEventListener('click', () => {
+      document.getElementById('contrataciones-modal').classList.remove('active');
+    });
+
     // Historia
     document.getElementById('historia-link').addEventListener('click', () => {
       document.getElementById('historia-modal').classList.add('active');
@@ -838,13 +854,14 @@
     setupModalOutsideClick('music-player-modal');
     setupModalOutsideClick('novedades-modal');
     setupModalOutsideClick('events-modal');
+    setupModalOutsideClick('contrataciones-modal');
     setupModalOutsideClick('historia-modal');
     setupModalOutsideClick('guestbook');
 
     // Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === "Escape") {
-        document.querySelectorAll('.music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active').forEach(modal => {
+        document.querySelectorAll('.music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active, .contrataciones-modal.active').forEach(modal => {
           modal.classList.remove('active');
           if (modal.id === 'music-player-modal') {
             document.getElementById('spotify-iframe').src = '';
