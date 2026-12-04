@@ -72,7 +72,7 @@
       --rosa-electrico: #FF69B4;
       --verde-acido: #B0FF99;
       --turquesa-cenote: #99F0FF;
-      --dorado-luznegra: #// F5E0FF;
+      --dorado-luznegra: #F5E0FF;
     }
     body.palette-zlooshee {
       --ultravioleta-cosmico: #0A1F3D;
@@ -118,24 +118,24 @@
       padding: 2rem 1rem;
     }
 
-    /* Símbolo Sagitario completo (forma de portada) */
+    /* Unicode Sagitario ♐︎ (flecha + arco, presentación texto, sin caja emoji) */
     .hanzel-logo {
-      width: clamp(150px, 30vw, 300px);
-      height: auto;
-      aspect-ratio: 40 / 44;
+      font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Noto Sans Symbols", "DejaVu Sans", sans-serif;
+      font-size: clamp(5.5rem, 22vw, 11rem);
+      line-height: 1;
       margin-bottom: 1rem;
       z-index: 8;
-      color: var(--bugambilia-neon);
+      background: linear-gradient(135deg, var(--bugambilia-neon), var(--rosa-electrico), var(--naranja-volcanico));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
       animation: glow-symbol 1.6s infinite alternate, float 6s infinite;
-    }
-    .hanzel-logo svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-    .hanzel-logo svg path {
-      fill: url(#logoGrad);
+      /* evita que algunos sistemas lo traten como emoji a color */
+      font-variant-emoji: text;
+      font-style: normal;
+      font-weight: normal;
+      user-select: none;
     }
     @keyframes glow-symbol {
       from { filter: drop-shadow(0 0 18px var(--dorado-luznegra)) drop-shadow(0 0 36px var(--bugambilia-neon)); }
@@ -147,18 +147,11 @@
     }
 
     .lava-container {
-      position:absolute;
-      inset:0;
-      filter:url(#goo);
-      pointer-events:none;
-      z-index:12;
-      overflow: hidden;
+      position:absolute; inset:0; filter:url(#goo); pointer-events:none; z-index:12; overflow:hidden;
     }
     .blob {
-      position:absolute;
-      border-radius:50%;
-      background:var(--bugambilia-neon);
-      opacity:0.88;
+      position:absolute; border-radius:50%;
+      background:var(--bugambilia-neon); opacity:0.88;
       box-shadow: 0 0 55px var(--bugambilia-neon);
       animation: lava-move 55s infinite ease-in-out alternate;
       will-change: transform;
@@ -353,39 +346,8 @@
       <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
     </div>
 
-    <!-- Símbolo Sagitario completo (dos flechas / arco, forma tipo portada) -->
-    <div class="hanzel-logo" role="img" aria-label="HANZEL">
-      <svg viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="var(--bugambilia-neon)"/>
-            <stop offset="50%" stop-color="var(--rosa-electrico)"/>
-            <stop offset="100%" stop-color="var(--naranja-volcanico)"/>
-          </linearGradient>
-        </defs>
-        <!-- Forma geométrica extraída de portadaamor: flecha superior + barra vertical + travesaño + diagonal -->
-        <path d="
-          M 18 0
-          H 40
-          V 5
-          H 36
-          V 35
-          H 32
-          V 17
-          L 7 17
-          L 7 12
-          L 30 12
-          L 30 5
-          H 18
-          Z
-          M 31.5 16.5
-          L 5 41.5
-          L 0.5 39.5
-          L 27.5 14.5
-          Z
-        "/>
-      </svg>
-    </div>
+    <!-- Unicode Sagitario: ♐ + FE0E (texto, no emoji) -->
+    <div class="hanzel-logo" role="img" aria-label="HANZEL">♐︎</div>
 
     <ul class="vertical-menu">
       <li id="novedades-link">novedades</li>
