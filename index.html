@@ -118,23 +118,27 @@
       align-items:center; justify-content:center; height:100vh; width:100%;
       padding: 2rem 1rem;
     }
+
+    /* Símbolo Sagitario (versión exacta tipo portada) */
     .hanzel-logo {
-      font-family:'Cinzel',serif;
-      font-size: clamp(3.5rem, 15vw, 10rem);
-      letter-spacing: clamp(3px, 2vw, 12px);
-      margin-bottom:1rem; white-space: nowrap;
+      width: clamp(140px, 28vw, 280px);
+      height: clamp(152px, 30vw, 304px);
+      margin-bottom: 1rem;
       z-index: 8;
-      line-height: 1;
+      background: linear-gradient(135deg, var(--bugambilia-neon), var(--rosa-electrico), var(--naranja-volcanico));
+      -webkit-mask-image: url("data:image/png;base64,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");
+      mask-image: url("data:image/png;base64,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");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      animation: glow-symbol 1.6s infinite alternate, float 6s infinite;
     }
-    .hanzel-logo span {
-      background:linear-gradient(90deg,var(--bugambilia-neon),var(--rosa-electrico),var(--naranja-volcanico));
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      animation:glow 1.6s infinite alternate, float 6s infinite;
-    }
-    @keyframes glow { 
-      from{text-shadow:0 0 30px var(--dorado-luznegra),0 0 55px var(--bugambilia-neon)} 
-      to{text-shadow:0 0 45px var(--dorado-luznegra),0 0 90px var(--bugambilia-neon)} 
+    @keyframes glow-symbol {
+      from { filter: drop-shadow(0 0 18px var(--dorado-luznegra)) drop-shadow(0 0 36px var(--bugambilia-neon)); }
+      to { filter: drop-shadow(0 0 32px var(--dorado-luznegra)) drop-shadow(0 0 70px var(--bugambilia-neon)); }
     }
     @keyframes float { 
       0%,100%{transform:translateY(0)scale(1)} 
@@ -166,7 +170,6 @@
       100% { transform: translateY(0) scale(1) rotate(0deg); }
     }
 
-    /* Empiezan desde las orillas */
     .blob:nth-child(1)  { left:5%;   bottom:-180px; width:180px; height:180px; animation-duration:58s; animation-delay:-2s; }
     .blob:nth-child(2)  { left:18%;  bottom:-220px; width:220px; height:220px; animation-duration:67s; animation-delay:-8s; }
     .blob:nth-child(3)  { left:32%;  bottom:-260px; width:260px; height:260px; animation-duration:61s; animation-delay:-15s; }
@@ -183,7 +186,6 @@
     .blob:nth-child(14) { right:-210px; top:50%;    width:245px; height:245px; animation-duration:68s; animation-delay:-20s; }
     .blob:nth-child(15) { right:-190px; top:75%;    width:200px; height:200px; animation-duration:60s; animation-delay:-12s; }
 
-    /* Luciérnagas (cementerio) */
     .fireflies {
       position: absolute;
       inset: 0;
@@ -191,9 +193,7 @@
       z-index: 11;
       opacity: 0;
     }
-    body.palette-cementerio .fireflies {
-      opacity: 1;
-    }
+    body.palette-cementerio .fireflies { opacity: 1; }
     .firefly {
       position: absolute;
       width: 4px;
@@ -212,7 +212,6 @@
       to { opacity: 1; box-shadow: 0 0 16px #39FF14, 0 0 28px #7FFF4D; }
     }
 
-    /* Esporas (solo palette-esporas) - partículas muy finas y sutiles */
     .spores {
       position: absolute;
       inset: 0;
@@ -220,9 +219,7 @@
       z-index: 11;
       opacity: 0;
     }
-    body.palette-esporas .spores {
-      opacity: 1;
-    }
+    body.palette-esporas .spores { opacity: 1; }
     .spore {
       position: absolute;
       width: 1.5px;
@@ -271,7 +268,6 @@
     }
     .palette-button:hover { transform:scale(1.1); background:var(--rosa-electrico); color:var(--turquesa-cenote); }
 
-    /* Modals */
     .music-player-modal, .guestbook, .events-modal, .historia-modal, .novedades-modal, .contrataciones-modal {
       position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);
       width:460px; max-width:92vw; max-height:92vh; overflow-y:auto; background:rgba(11,0,20,0.98);
@@ -372,16 +368,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .blob, .firefly, .spore, .hanzel-logo span { animation: none !important; }
+      .blob, .firefly, .spore, .hanzel-logo { animation: none !important; }
     }
   </style>
 </head>
 <body class="palette-atemporal">
   <div class="cursor" id="cursor"></div>
  
-  <!-- Luciérnagas -->
   <div class="fireflies" id="fireflies"></div>
-  <!-- Esporas (solo se ven en palette-esporas) -->
   <div class="spores" id="spores"></div>
 
   <div class="intro">
@@ -397,7 +391,7 @@
       <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
       <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
     </div>
-    <h1 class="hanzel-logo">HANZEL</h1>
+    <div class="hanzel-logo" role="img" aria-label="HANZEL"></div>
     <ul class="vertical-menu">
       <li id="novedades-link">novedades</li>
       <li id="historia-link">historia</li>
@@ -453,7 +447,6 @@
     <button class="close-btn" id="close-novedades">×</button>
     <h2 class="novedades-title">Novedades</h2>
     
-    <!-- 03/11/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       03/11/26
     </p>
@@ -464,7 +457,6 @@
       HOY CONTINUAMOS LOS ENSAYOS, LA AGENDA ESTÁ ABIERTA PARA FIESTAS, POSADAS, BAUTIZOS, REVELACIÓN DE SEXO, BODAS, DIVORCIOS, FUNERALES, ETC.., ¡LLAME YA!
     </p>
 
-    <!-- 31/10/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       31/10/26
     </p>
@@ -472,7 +464,6 @@
       ¡SOLO QUEDAN 5 BOLETOS PARA EL EVENTO DE MAÑANA! APROVECHA EL PRECIO DE PREVENTA. HANZEL ATEMPORAL @ CAFÉ HOGAR 5:30PM. Checa el setlist que interpretaremos en la sección de eventos.
     </p>
 
-    <!-- 27/10/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       27/10/26
     </p>
@@ -480,7 +471,6 @@
       BIENVENIDA SEAS A ZLOOSHEE, BUGAMBILIA (2018). Sus canciones ya pueden encontrarse y usarse en stories de IG, etc....
     </p>
 
-    <!-- 14/10/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       14/10/26
     </p>
@@ -491,7 +481,6 @@
       EL NACIMIENTO DE UNA NUEVA AVENTURA (HANZEL: ATEMPORAL).
     </p>
 
-    <!-- 02/10/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       02/10/26
     </p>
@@ -502,14 +491,12 @@
       DEBUT EN EL SÉPTIMO ARTE, CANCIÓN "INDELEBLE".
     </p>
 
-    <!-- Link oficial -->
     <div style="text-align:center; margin-bottom:2.2rem;">
       <a href="https://journeythemovie.com/" target="_blank" class="spotify-btn" style="display:inline-flex; width:auto; padding:13px 28px;">
         Ver página oficial → journeythemovie.com
       </a>
     </div>
 
-    <!-- 27/09/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       27/09/26
     </p>
@@ -517,7 +504,6 @@
       Hoy conocí FORO NORTE, un lugar increíble con distintos sets para grabar videos, series, películas, etc.... para grabar mis escenas de Indeleble, una de las canciones que suenan en la película JOURNEY. Mis escenas fueron grabadas por el mito, la leyenda y próximo cineasta total @cruzcruzcruz !! Que honor, agradecido por supuesto con Cruz, Cris, Orlando, Rulo, Mike Freedom y a todas las personas que hicieron esto posible! Empieza la cuenta regresiva para el estreno.
     </p>
 
-    <!-- 22/09/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       22/09/26
     </p>
@@ -534,7 +520,6 @@
       Te invitamos a apoyar la película y descubrir el contexto en el que suena la canción.
     </p>
 
-    <!-- 09/09/26 -->
     <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
       09/09/26
     </p>
@@ -566,7 +551,6 @@
 
     <div class="past-events-title">Eventos pasados 2026</div>
 
-    <!-- JOURNEY -->
     <p style="text-align:center; font-size:1.15rem; letter-spacing:1px; margin:1.2rem 0 0.5rem; font-family:'Cinzel',serif;">
       JOURNEY — Estreno oficial
     </p>
@@ -583,7 +567,6 @@
       </a>
     </div>
 
-    <!-- Evento pasado anterior -->
     <img class="event-cover" id="event-cover" src="https://hanzelconzeta.github.io/evento250726.JPG" alt="Evento Hanzel">
     <p style="text-align:center; font-size:1.05rem; line-height:1.4; margin:0.8rem 0; background:rgba(255,255,255,0.05); padding:0.9rem; border-radius:12px;">
       como en el 2006 (set acústico)<br>
@@ -635,7 +618,6 @@
   </div>
 
   <script>
-    // Cursor, Logo y Palette
     const cursor = document.getElementById('cursor');
     if (window.matchMedia("(pointer: fine)").matches) {
       document.addEventListener('mousemove', e => {
@@ -643,12 +625,9 @@
         cursor.style.top = e.clientY + 'px';
       });
     }
-    const logo = document.querySelector('.hanzel-logo');
-    logo.innerHTML = logo.textContent.split('').map(c => `<span>${c}</span>`).join('');
 
     let currentPalette = 'atemporal';
 
-    // Luciérnagas
     function createFireflies() {
       const container = document.getElementById('fireflies');
       container.innerHTML = '';
@@ -669,7 +648,6 @@
       }
     }
 
-    // Esporas (1200 partículas)
     function createSpores() {
       const container = document.getElementById('spores');
       container.innerHTML = '';
@@ -689,7 +667,6 @@
       }
     }
 
-    // Función para limpiar ambos contenedores
     function clearParticles() {
       document.getElementById('fireflies').innerHTML = '';
       document.getElementById('spores').innerHTML = '';
@@ -701,7 +678,6 @@
       currentPalette = palettes[(palettes.indexOf(currentPalette) + 1) % palettes.length];
       document.body.classList.add(`palette-${currentPalette}`);
 
-      // Crear / destruir partículas según la paleta activa
       clearParticles();
       if (currentPalette === 'cementerio') {
         createFireflies();
@@ -756,13 +732,12 @@
     });
     document.getElementById('main-title').addEventListener('click', () => switchAlbum(0));
     document.getElementById('main-cover').addEventListener('click', () => switchAlbum(0));
-    document.querySelectorAll('.album-option').forEach(btn => {
+    document.querySelectorAll('#music-player-modal .album-option').forEach(btn => {
       btn.addEventListener('click', () => {
         switchAlbum(parseInt(btn.dataset.index));
       });
     });
 
-    // Novedades
     document.getElementById('novedades-link').addEventListener('click', () => {
       document.getElementById('novedades-modal').classList.add('active');
     });
@@ -770,7 +745,6 @@
       document.getElementById('novedades-modal').classList.remove('active');
     });
 
-    // Eventos
     document.getElementById('events-link').addEventListener('click', () => {
       document.getElementById('events-modal').classList.add('active');
     });
@@ -778,7 +752,6 @@
       document.getElementById('events-modal').classList.remove('active');
     });
 
-    // Contrataciones
     document.getElementById('contrataciones-link').addEventListener('click', () => {
       document.getElementById('contrataciones-modal').classList.add('active');
     });
@@ -786,7 +759,6 @@
       document.getElementById('contrataciones-modal').classList.remove('active');
     });
 
-    // Historia
     document.getElementById('historia-link').addEventListener('click', () => {
       document.getElementById('historia-modal').classList.add('active');
     });
@@ -794,7 +766,6 @@
       document.getElementById('historia-modal').classList.remove('active');
     });
 
-    // Guestbook
     document.getElementById('guestbook-link').addEventListener('click', () => {
       document.getElementById('guestbook').classList.add('active');
       loadComments();
@@ -838,7 +809,6 @@
       }
     }
 
-    // Cerrar modales al hacer clic fuera
     function setupModalOutsideClick(modalId) {
       const modal = document.getElementById(modalId);
       modal.addEventListener('click', (e) => {
@@ -858,7 +828,6 @@
     setupModalOutsideClick('historia-modal');
     setupModalOutsideClick('guestbook');
 
-    // Escape key
     document.addEventListener('keydown', (e) => {
       if (e.key === "Escape") {
         document.querySelectorAll('.music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active, .contrataciones-modal.active').forEach(modal => {
