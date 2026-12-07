@@ -30,7 +30,15 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
+    body.palette-brainfreeze {
+      --ultravioleta-cosmico: #FFD400;
+      --bugambilia-neon: #00D4E0;
+      --rosa-electrico: #FF6A00;
+      --naranja-volcanico: #FF4500;
+      --verde-acido: #2EE6D6;
+      --turquesa-cenote: #5CE1E6;
+      --dorado-luznegra: #0D2B4A;
+    }
     body.palette-atemporal {
       --ultravioleta-cosmico: #083335;
       --bugambilia-neon: #FE7A00;
@@ -100,7 +108,6 @@
       --turquesa-cenote: #14FF9F;
       --dorado-luznegra: #E0FFE6;
     }
-
     .cursor {
       position:fixed; width:15px; height:15px; border-radius:50%; pointer-events:none;
       transform:translate(-50%,-50%); mix-blend-mode:screen; z-index:9999;
@@ -111,31 +118,27 @@
     @keyframes colorShift {
       0%{background:#39FF14} 30%{background:#7FFF4D} 60%{background:#B5FF99} 100%{background:#E0FFE6}
     }
-
     .intro {
       position:relative; z-index:10; text-align:center; display:flex; flex-direction:column;
       align-items:center; justify-content:center; height:100vh; width:100%;
       padding: 2rem 1rem;
     }
-
-    /* Unicode Sagitario ♐︎ (flecha + arco, presentación texto, sin caja emoji) */
+    /* Logo exacto de portadaamor (silueta) */
     .hanzel-logo {
-      font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Noto Sans Symbols", "DejaVu Sans", sans-serif;
-      font-size: clamp(5.5rem, 22vw, 11rem);
-      line-height: 1;
+      width: clamp(150px, 30vw, 300px);
+      aspect-ratio: 294 / 320;
       margin-bottom: 1rem;
       z-index: 8;
       background: linear-gradient(135deg, var(--bugambilia-neon), var(--rosa-electrico), var(--naranja-volcanico));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      -webkit-mask-image: url("data:image/png;base64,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");
+      mask-image: url("data:image/png;base64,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");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
       animation: glow-symbol 1.6s infinite alternate, float 6s infinite;
-      /* evita que algunos sistemas lo traten como emoji a color */
-      font-variant-emoji: text;
-      font-style: normal;
-      font-weight: normal;
-      user-select: none;
     }
     @keyframes glow-symbol {
       from { filter: drop-shadow(0 0 18px var(--dorado-luznegra)) drop-shadow(0 0 36px var(--bugambilia-neon)); }
@@ -145,7 +148,6 @@
       0%,100%{transform:translateY(0)scale(1)}
       50%{transform:translateY(-8px)scale(1.02)}
     }
-
     .lava-container {
       position:absolute; inset:0; filter:url(#goo); pointer-events:none; z-index:12; overflow:hidden;
     }
@@ -176,7 +178,6 @@
     .blob:nth-child(13) { right:-180px; top:15%;    width:185px; height:185px; animation-duration:62s; animation-delay:-3s; }
     .blob:nth-child(14) { right:-210px; top:50%;    width:245px; height:245px; animation-duration:68s; animation-delay:-20s; }
     .blob:nth-child(15) { right:-190px; top:75%;    width:200px; height:200px; animation-duration:60s; animation-delay:-12s; }
-
     .fireflies { position:absolute; inset:0; pointer-events:none; z-index:11; opacity:0; }
     body.palette-cementerio .fireflies { opacity:1; }
     .firefly {
@@ -192,7 +193,6 @@
       from { opacity: 0.35; box-shadow: 0 0 6px #A5FF4D; }
       to { opacity: 1; box-shadow: 0 0 16px #39FF14, 0 0 28px #7FFF4D; }
     }
-
     .spores { position:absolute; inset:0; pointer-events:none; z-index:11; opacity:0; }
     body.palette-esporas .spores { opacity:1; }
     .spore {
@@ -205,7 +205,6 @@
       50% { opacity: 0.85; }
       100% { transform: translate(var(--sx), var(--sy)); opacity: 0.15; }
     }
-
     .est, .chi-rho, .social-icons, .palette-button, .vertical-menu { z-index: 25 !important; }
     .vertical-menu {
       position:absolute; right:5vw; bottom:10vh; list-style:none; display:flex; flex-direction:column; gap:2.2rem;
@@ -216,7 +215,6 @@
       transition:all .4s cubic-bezier(0.23,1,0.32,1.275);
     }
     .vertical-menu li:hover { color:#E0FFE6; text-shadow:0 0 40px #E0FFE6; transform:translateX(25px) scale(1.08); }
-
     .est { position:absolute; bottom:3vh; left:50%; transform:translateX(-50%); font-size:1.15rem; font-weight:bold; opacity:0.85; }
     .chi-rho { position:absolute; bottom:1.5vh; right:2vw; font-size:1.4rem; opacity:0.8; }
     .social-icons {
@@ -226,7 +224,6 @@
       color:#FFDDDD; font-size:1.85rem; text-shadow:0 0 12px rgba(57,255,20,0.9); transition:all .3s;
     }
     .social-icons a:hover { transform:scale(1.25); color:#FFFFFF; }
-
     .palette-button {
       position:absolute; top:3vh; right:4vw; width:52px; height:52px; border-radius:50%;
       background:var(--ultravioleta-cosmico); border:2px solid var(--rosa-electrico);
@@ -234,7 +231,6 @@
       display:flex; align-items:center; justify-content:center;
     }
     .palette-button:hover { transform:scale(1.1); background:var(--rosa-electrico); color:var(--turquesa-cenote); }
-
     .music-player-modal, .guestbook, .events-modal, .historia-modal, .novedades-modal, .contrataciones-modal {
       position:fixed; top:50%; left:50%; transform:translate(-50%, -50%);
       width:460px; max-width:92vw; max-height:92vh; overflow-y:auto; background:rgba(11,0,20,0.98);
@@ -246,7 +242,6 @@
     .music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active, .contrataciones-modal.active {
       opacity:1; visibility:visible; transform:translate(-50%, -50%);
     }
-
     .music-title, .events-title, .historia-title, .novedades-title, .contrataciones-title {
       text-align:center; font-family:'Cinzel',serif; font-size: clamp(1.6rem, 5vw, 1.9rem); margin-bottom:2.2rem;
       color:var(--dorado-luznegra); cursor:pointer; transition:all .3s;
@@ -265,7 +260,6 @@
       box-shadow:0 0 60px var(--bugambilia-neon); cursor:pointer; transition:all .4s; object-fit:contain;
     }
     .event-cover:hover { transform:scale(1.03); box-shadow:0 0 85px var(--rosa-electrico); }
-
     .album-buttons { display:flex; flex-direction:column; gap:0.9rem; }
     .album-option {
       background:rgba(255,255,255,0.06); border:2px solid rgba(193,59,255,0.4);
@@ -285,7 +279,6 @@
       box-shadow:0 0 25px rgba(57,255,20,0.6); transition:all .3s; width:100%; justify-content:center;
     }
     .spotify-btn:hover { transform:scale(1.05); background:#1DB954; }
-
     .guestbook h2, .events-title, .historia-title, .novedades-title, .contrataciones-title {
       text-align:center; font-family:'Cinzel',serif; font-size: clamp(1.9rem, 6vw, 2.4rem); margin-bottom:2.2rem;
       background:linear-gradient(90deg, var(--dorado-luznegra), var(--bugambilia-neon));
@@ -314,7 +307,6 @@
       text-align:center; font-family:'Cinzel',serif; font-size:1.35rem;
       margin:2.5rem 0 1.2rem; color:var(--rosa-electrico); letter-spacing:3px; opacity:0.9;
     }
-
     @media (max-width: 768px) {
       .vertical-menu { right:6vw; bottom:8vh; gap:1.8rem; }
       .vertical-menu li { font-size:1.2rem; }
@@ -327,7 +319,7 @@
     }
   </style>
 </head>
-<body class="palette-atemporal">
+<body class="palette-brainfreeze">
   <div class="cursor" id="cursor"></div>
   <div class="fireflies" id="fireflies"></div>
   <div class="spores" id="spores"></div>
@@ -346,8 +338,8 @@
       <div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div><div class="blob"></div>
     </div>
 
-    <!-- Unicode Sagitario: ♐ + FE0E (texto, no emoji) -->
-    <div class="hanzel-logo" role="img" aria-label="HANZEL">♐︎</div>
+    <!-- Logo exacto calcado de portadaamor.PNG -->
+    <div class="hanzel-logo" role="img" aria-label="HANZEL"></div>
 
     <ul class="vertical-menu">
       <li id="novedades-link">novedades</li>
@@ -401,44 +393,33 @@
   <div class="novedades-modal" id="novedades-modal">
     <button class="close-btn" id="close-novedades">×</button>
     <h2 class="novedades-title">Novedades</h2>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      03/11/26
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">07/12/26</p>
+    <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
+      TOCADA HOY POR MI CUMPLEAÑOS, CHECA EL FLYER EN LA SECCIÓN DE EVENTOS. TAMBIÉN LES CUENTO QUE YA HAY DOS PALETAS NUEVAS DE COLORES EN LOS QUE PUEDEN VER LA PÁGINA, EN HONOR A HANZEL ATEMPORAL. ADEMÁS, YA HAY UNA NUEVA SECCIÓN (CONTRATACIONES) EN DONDE PUEDEN VER LOS DISTINTOS FORMATOS EN LOS QUE PUEDO PRESENTARME EN TU EVENTO. POR ÚLTIMO, MODIFIQUÉ EL FONDO DE LA PÁGINA PARA QUE AHORA SOLO VEAN MI SÍMBOLO.
     </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">03/11/26</p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.2rem; opacity:0.95;">
       GRACIAS A TODOS LOS ASISTENTES EL DOMINGO Y SOBRE TODO POR EL AMBIENTE QUE SE LOGRÓ! ME LA PASÉ INCREÍBLE, ESPERO QUE LOS ASISTENTES IGUAL. NOS QUEDAMOS A DOS BOLETOS PARA EL SOLD OUT, LO QUE TAMBIÉN ME TIENE MUY CONTENTO POR EL APOYO. ¡NOS VEMOS PRONTO!
     </p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
       HOY CONTINUAMOS LOS ENSAYOS, LA AGENDA ESTÁ ABIERTA PARA FIESTAS, POSADAS, BAUTIZOS, REVELACIÓN DE SEXO, BODAS, DIVORCIOS, FUNERALES, ETC.., ¡LLAME YA!
     </p>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      31/10/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">31/10/26</p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
       ¡SOLO QUEDAN 5 BOLETOS PARA EL EVENTO DE MAÑANA! APROVECHA EL PRECIO DE PREVENTA. HANZEL ATEMPORAL @ CAFÉ HOGAR 5:30PM. Checa el setlist que interpretaremos en la sección de eventos.
     </p>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      27/10/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">27/10/26</p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
       BIENVENIDA SEAS A ZLOOSHEE, BUGAMBILIA (2018). Sus canciones ya pueden encontrarse y usarse en stories de IG, etc....
     </p>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      14/10/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">14/10/26</p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.2rem; opacity:0.95;">
       Quería compartirles que estoy muy emocionado por la próxima tocada el domingo 01 de noviembre, ya que estaré interpretando versiones de canciones memorables (covers) junto a mi maestro @rockscientist. ¡No se lo pueden perder! Boletos ya disponibles en preventa. Mas info al dm de @hanzelconzeta.
     </p>
     <p style="text-align:center; font-size:1.2rem; letter-spacing:1px; margin:0 0 1.8rem; font-family:'Cinzel',serif;">
       EL NACIMIENTO DE UNA NUEVA AVENTURA (HANZEL: ATEMPORAL).
     </p>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      02/10/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">02/10/26</p>
     <p style="text-align:center; font-size:1.2rem; letter-spacing:1px; margin:0 0 0.6rem; font-family:'Cinzel',serif;">
       JOURNEY: ESTRENO OFICIAL EN 57 CINES DE 17 ESTADOS (EUA).
     </p>
@@ -450,17 +431,11 @@
         Ver página oficial → journeythemovie.com
       </a>
     </div>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      27/09/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">27/09/26</p>
     <p style="text-align:justify; font-size:1.05rem; line-height:1.65; margin:0 0 1.8rem; opacity:0.95;">
       Hoy conocí FORO NORTE, un lugar increíble con distintos sets para grabar videos, series, películas, etc.... para grabar mis escenas de Indeleble, una de las canciones que suenan en la película JOURNEY. Mis escenas fueron grabadas por el mito, la leyenda y próximo cineasta total @cruzcruzcruz !! Que honor, agradecido por supuesto con Cruz, Cris, Orlando, Rulo, Mike Freedom y a todas las personas que hicieron esto posible! Empieza la cuenta regresiva para el estreno.
     </p>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      22/09/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">22/09/26</p>
     <p style="text-align:center; font-size:1.25rem; letter-spacing:1px; margin:0 0 0.8rem; font-family:'Cinzel',serif;">
       Journey — Estreno en cines (EE.UU.)
     </p>
@@ -473,10 +448,7 @@
     <p style="text-align:justify; font-size:1.05rem; line-height:1.6; margin:0 0 1.5rem; opacity:0.95;">
       Te invitamos a apoyar la película y descubrir el contexto en el que suena la canción.
     </p>
-
-    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      09/09/26
-    </p>
+    <p style="text-align:center; font-size:1.05rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">09/09/26</p>
     <p style="text-align:center; font-size:1.25rem; letter-spacing:1px; margin:0 0 1.5rem; font-family:'Cinzel',serif;">
       Arbologías regresa a casa
     </p>
@@ -485,40 +457,26 @@
   <div class="events-modal" id="events-modal">
     <button class="close-btn" id="close-events">×</button>
     <h2 class="events-title">Próximo Evento</h2>
-    <p style="text-align:center; font-size:1.35rem; letter-spacing:1px; margin:1.2rem 0 0.6rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">
-      A NUESTROS DIFUNTOS
-    </p>
+    <p style="text-align:center; font-size:1.35rem; letter-spacing:1px; margin:1.2rem 0 0.6rem; font-family:'Cinzel',serif; color:var(--rosa-electrico);">ZLOOSHEE'S BIRTHDAY BRAIN FREEZE GIG</p>
     <p style="text-align:center; font-size:1.1rem; margin-bottom:1.2rem; opacity:0.9;">
-      01/11/26 · 5:30 pm<br>
-      @ Café Hogar. Monterrey, Nuevo León
+      07/12/26 · 6:30 pm<br>Ángel Martínez Villarreal 2815A · Col. Chepevera<br>BYOB / Cooperación voluntaria
     </p>
+    <img class="event-cover" src="https://hanzelconzeta.github.io/brainfreeze.png" alt="Flyer Brain Freeze Birthday">
+    <div class="past-events-title">Eventos pasados 2026</div>
+    <p style="text-align:center; font-size:1.15rem; letter-spacing:1px; margin:1.2rem 0 0.5rem; font-family:'Cinzel',serif;">A NUESTROS DIFUNTOS</p>
+    <p style="text-align:center; font-size:1rem; margin:0 0 0.6rem; opacity:0.9;">01/11/26 · 5:30 pm · Café Hogar. Monterrey, Nuevo León</p>
     <img class="event-cover" src="https://hanzelconzeta.github.io/hanzelatemporal.png" alt="Flyer ATEMPORAL">
     <img class="event-cover" src="https://hanzelconzeta.github.io/setlistatemporal.png" alt="Setlist ATEMPORAL">
-    <div style="text-align:center; margin:1.5rem 0 2rem;">
-      <a href="https://ig.me/m/hanzelconzeta" target="_blank" class="spotify-btn" style="display:inline-flex; width:auto; padding:14px 28px; font-size:1rem; letter-spacing:0.5px;">
-        boletos disponibles, adquiérelos AQUI
-      </a>
-    </div>
-    <div class="past-events-title">Eventos pasados 2026</div>
-    <p style="text-align:center; font-size:1.15rem; letter-spacing:1px; margin:1.2rem 0 0.5rem; font-family:'Cinzel',serif;">
-      JOURNEY — Estreno oficial
-    </p>
-    <p style="text-align:center; font-size:1rem; margin:0 0 0.6rem; opacity:0.9;">
-      02/10/26 · 57 cines · 17 estados (EE.UU.)
-    </p>
-    <p style="text-align:center; font-size:1rem; margin:0 0 1rem; opacity:0.9;">
-      Debut de la canción <strong>Indeleble</strong> en el séptimo arte
-    </p>
+    <p style="text-align:center; font-size:1.15rem; letter-spacing:1px; margin:1.8rem 0 0.5rem; font-family:'Cinzel',serif;">JOURNEY — Estreno oficial</p>
+    <p style="text-align:center; font-size:1rem; margin:0 0 0.6rem; opacity:0.9;">02/10/26 · 57 cines · 17 estados (EE.UU.)</p>
+    <p style="text-align:center; font-size:1rem; margin:0 0 1rem; opacity:0.9;">Debut de la canción <strong>Indeleble</strong> en el séptimo arte</p>
     <img class="event-cover" src="https://hanzelconzeta.github.io/journey.JPEG" alt="Póster Journey">
     <div style="text-align:center; margin-bottom:2rem;">
-      <a href="https://journeythemovie.com/" target="_blank" class="spotify-btn" style="display:inline-flex; width:auto; padding:12px 24px; font-size:0.95rem;">
-        journeythemovie.com
-      </a>
+      <a href="https://journeythemovie.com/" target="_blank" class="spotify-btn" style="display:inline-flex; width:auto; padding:12px 24px; font-size:0.95rem;">journeythemovie.com</a>
     </div>
     <img class="event-cover" id="event-cover" src="https://hanzelconzeta.github.io/evento250726.JPG" alt="Evento Hanzel">
     <p style="text-align:center; font-size:1.05rem; line-height:1.4; margin:0.8rem 0; background:rgba(255,255,255,0.05); padding:0.9rem; border-radius:12px;">
-      como en el 2006 (set acústico)<br>
-      25/07/26 @ Café Hogar. Monterrey, Nuevo León
+      como en el 2006 (set acústico)<br>25/07/26 @ Café Hogar. Monterrey, Nuevo León
     </p>
   </div>
 
@@ -566,9 +524,7 @@
         cursor.style.top = e.clientY + 'px';
       });
     }
-
-    let currentPalette = 'atemporal';
-
+    let currentPalette = 'brainfreeze';
     function createFireflies() {
       const container = document.getElementById('fireflies');
       container.innerHTML = '';
@@ -587,7 +543,6 @@
         container.appendChild(fly);
       }
     }
-
     function createSpores() {
       const container = document.getElementById('spores');
       container.innerHTML = '';
@@ -606,14 +561,12 @@
         container.appendChild(spore);
       }
     }
-
     function clearParticles() {
       document.getElementById('fireflies').innerHTML = '';
       document.getElementById('spores').innerHTML = '';
     }
-
     document.getElementById('palette-toggle').addEventListener('click', () => {
-      const palettes = ['atemporal','cementerio','amoriv','esporas','petite','kantoamere','16rosas','zlooshee'];
+      const palettes = ['brainfreeze','atemporal','cementerio','amoriv','esporas','petite','kantoamere','16rosas','zlooshee'];
       document.body.classList.remove(...palettes.map(p => `palette-${p}`));
       currentPalette = palettes[(palettes.indexOf(currentPalette) + 1) % palettes.length];
       document.body.classList.add(`palette-${currentPalette}`);
@@ -671,7 +624,6 @@
     document.querySelectorAll('#music-player-modal .album-option').forEach(btn => {
       btn.addEventListener('click', () => switchAlbum(parseInt(btn.dataset.index)));
     });
-
     document.getElementById('novedades-link').addEventListener('click', () => document.getElementById('novedades-modal').classList.add('active'));
     document.getElementById('close-novedades').addEventListener('click', () => document.getElementById('novedades-modal').classList.remove('active'));
     document.getElementById('events-link').addEventListener('click', () => document.getElementById('events-modal').classList.add('active'));
@@ -682,7 +634,6 @@
     document.getElementById('close-historia').addEventListener('click', () => document.getElementById('historia-modal').classList.remove('active'));
     document.getElementById('guestbook-link').addEventListener('click', () => { document.getElementById('guestbook').classList.add('active'); loadComments(); });
     document.getElementById('close-guestbook').addEventListener('click', () => document.getElementById('guestbook').classList.remove('active'));
-
     document.getElementById('guestbook-form').addEventListener('submit', async e => {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
@@ -718,7 +669,6 @@
         list.innerHTML = '<p style="text-align:center;color:#ff7777;">Error al cargar</p>';
       }
     }
-
     function setupModalOutsideClick(modalId) {
       const modal = document.getElementById(modalId);
       modal.addEventListener('click', (e) => {
@@ -732,7 +682,6 @@
       });
     }
     ['music-player-modal','novedades-modal','events-modal','contrataciones-modal','historia-modal','guestbook'].forEach(setupModalOutsideClick);
-
     document.addEventListener('keydown', (e) => {
       if (e.key === "Escape") {
         document.querySelectorAll('.music-player-modal.active, .guestbook.active, .events-modal.active, .historia-modal.active, .novedades-modal.active, .contrataciones-modal.active').forEach(modal => {
